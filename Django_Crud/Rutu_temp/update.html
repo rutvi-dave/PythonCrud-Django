@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Record</title>
+</head>
+<body>
+    <h1>Update Record</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Name:</label><br>
+        <input type="text" name="name" value="{{ member.name }}"><br>
+
+        <label>Email:</label><br>
+        <input type="text" name="email" value="{{ member.email }}"><br>
+
+        <label>Mobile:</label><br>
+        <input type="text" name="mno" value="{{ member.mno }}"><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" value="{{ member.password }}"><br><br>
+
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>

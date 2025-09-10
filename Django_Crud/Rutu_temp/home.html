@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Home</title>
+    <h1>Home</h1>
+    
+  <a href="/add">Add Record</a>  
+</head>
+<body>
+  <h1>All Members</h1>
+  <table border="1" cellpadding="5">
+      <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Update/Delete</th>
+          
+      </tr>
+      {% for m in members %}
+      <tr>
+          <td>{{ m.name }}</td>
+          <td>{{ m.email }}</td>
+          <td>{{ m.mno }}</td>
+          <td>
+            <a href="{% url 'update' m.id %}">Edit</a> |
+            <a href="{% url 'delete' m.id %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+          <td colspan="3">No records found</td>
+      </tr>
+      {% endfor %}
+  </table>
+</body>
+</html>
